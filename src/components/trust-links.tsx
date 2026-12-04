@@ -1,5 +1,5 @@
 import React from "react";
-import { Text } from "react-native";
+import { Alert, Linking, Text } from "react-native";
 import {
   availableTrustLinks,
   trustDestinations,
@@ -10,6 +10,7 @@ import identity from "../config/identity.json";
 import { t, TranslationKey } from "../i18n";
 import { ExternalLink } from "./content";
 import { Card, styles } from "./ui";
+import { theme } from "../theme";
 const titles: Record<TrustKey, TranslationKey> = {
   privacy: "privacy",
   deletion: "accountDeletion",
@@ -53,9 +54,35 @@ export function TrustLinks({
         </>
       )}
       {showAppInfo && (
-        <Text style={styles.muted}>
-          {identity.name} · {t("version")} {identity.version}
-        </Text>
+        <>
+          <Text style={styles.muted}>
+            {identity.name} · {t("version")} {identity.version}
+          </Text>
+          <Text style={styles.muted}>
+            Aplikaciju Agro BiM razvija{" "}
+            <Text
+              accessibilityRole="link"
+              accessibilityHint="Otvara sajt u sistemskom pregledaču"
+              style={{
+                color: theme.color.primary,
+                textDecorationLine: "underline",
+              }}
+              onPress={() => {
+                void Linking.openURL("https://www.express-web.express").catch(
+                  () => {
+                    Alert.alert(
+                      "Link nije moguće otvoriti",
+                      "Pokušajte ponovo.",
+                    );
+                  },
+                );
+              }}
+            >
+              Express-Web
+            </Text>
+            , studio specijalizovan za razvoj savremenih softverskih rešenja.
+          </Text>
+        </>
       )}
     </Card>
   );
