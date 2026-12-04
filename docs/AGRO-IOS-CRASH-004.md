@@ -36,3 +36,20 @@ For a minified stack, retain matching bundle/source maps from the actual signed 
 - Production iOS and Android Hermes exports with source maps: passed, in TEMP/agrobim-crash004-ios and TEMP/agrobim-crash004-android. These are local JS exports, not signed/native builds.
 - Effective production Expo config: version 1.0.0, iOS com.agrobim.digital / buildNumber 2; Android versionCode 8.
 - Native iPhone rendering and the original crash reproduction remain unverified until approved Build 2 is tested.
+## Build 2 startup crash — explicit iOS scheme fix (2026-11-23)
+
+Confirmed from EAS build bff41633-6084-438d-929c-fd75ac10c6c3 (FINISHED, production, STORE, 1.0.0 / 2). EAS records git commit 7e383ae4d393b9e3b8b4e89e31709f32e52b2778; this metadata alone does not describe any uncommitted files uploaded with the build. The current local HEAD before this fix is c6baabb and the working tree was clean. No local/tracked ios directory exists; iOS is ignored and EAS logs include prebuild.
+
+The actual Build 2 IPA's Info.plist has CFBundleURLTypes -> CFBundleURLSchemes = [com.agrobim.digital]. Its EXConstants.bundle/app.config has neither top-level scheme nor ios.scheme, while extra.environment is production. Therefore this was not a missing native URL registration.
+
+Installed expo-linking 57.0.12 Schemes.ts collectManifestSchemes reads only Constants.expoConfig.scheme and the current platform's scheme. It does not inspect CFBundleURLTypes. resolveScheme obtains the native app ID but throws the reported production error when manifestSchemes is empty BEFORE adding that app ID as a fallback. Router's getInitialURL uses createURL for an icon launch. This explains why native Prebuild fallback alone did not prevent the JS crash.
+
+Minimal fix: app.config.ts sets ios.scheme = com.agrobim.digital only outside development. Top-level development scheme remains agrobim-dev. Android config, expo-dev-client generation condition, EAS production profile and HTTPS auth callback are unchanged. No packages upgraded. Local iOS buildNumber and diagnostic label now identify 1.0.0 (3); only 1 and 2 appeared in the available EAS list, which is not an App Store Connect reservation check.
+
+Verification: npm run lint and npm run typecheck pass. 21 relevant tests pass, including the new installed-Linking regression: Build 2-style manifest reproduces the exact exception; preview/production configs create the expected iOS URL after the fix. Public/introspect configs were checked for development, preview and production; introspection was also run with EAS_BUILD=true and real local auth values, without disabling requireBuildAuth or printing env values. Production Expo manifest contains ios.scheme; Info.plist introspection includes it (the installed plugin also appends the bundle identifier). No native project files were generated in the working tree.
+
+Next approved build, from C:\xampp\htdocs\agro-bim-mobile:
+
+    npx.cmd eas-cli@latest build --platform ios --profile production
+
+Use ios.buildNumber "3" if still unused in App Store Connect. No build, submit or push was run during this fix. Acceptance on iPhone: cold launch from the icon reaches Home, and returning from sign-in completes successfully. Native signed artifact verification and these device checks remain pending.

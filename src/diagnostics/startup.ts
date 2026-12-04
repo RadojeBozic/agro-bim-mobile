@@ -81,7 +81,7 @@ export function makeReport(error: unknown, phase: string): Report {
     /* Untrusted error getters must not break diagnostics. */
   }
   return {
-    code: "AGRO-IOS-CRASH-004 / 1.0.0 (2)",
+    code: "AGRO-IOS-CRASH-004 / 1.0.0 (3)",
     phase,
     message: redact(message).slice(0, 600),
     stack: redact(stack).split("\n").slice(0, 9).join("\n").slice(0, 1600),

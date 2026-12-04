@@ -18,7 +18,8 @@ const config: ExpoConfig = {
   ...(environment === "development" ? { scheme: "agrobim-dev" } : {}),
   ios: {
     bundleIdentifier: "com.agrobim.digital",
-    buildNumber: "2",
+    buildNumber: "3",
+    ...(environment !== "development" ? { scheme: "com.agrobim.digital" } : {}),
     infoPlist: { ITSAppUsesNonExemptEncryption: false },
     icon: "./assets/brand/ios-icon.png",
   },
