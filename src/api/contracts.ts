@@ -587,6 +587,21 @@ export const offerSchema = z.object({
   target: targetSchema,
   canonicalPath: text,
 });
+// Public /cenoteka/nursery-prices DTO (verified against the live API).
+export const nurseryPriceSchema = z.object({
+  id: idSchema,
+  name: text,
+  supplier: text,
+  price: z.object({ amount: number, currency: nullableText }),
+  unit: nullableText,
+  season: nullableText,
+  vat: nullableText,
+  minimumQuantity: number,
+  sourceUrl: nullableText,
+  checkedAt: timestamp,
+  validUntil: date,
+  freshness: knownEnum(["fresh", "stale"]),
+});
 export const productSchema = z.object({
   id: idSchema,
   name: text,
@@ -702,6 +717,7 @@ export const page = <T extends z.ZodTypeAny>(item: T) =>
       limit: z.number(),
       offset: z.number(),
       nextOffset: z.number().nullable(),
+      total: z.number().int().nonnegative().optional(),
     }),
   });
 export const feedPageSchema = page(feedItemSchema).extend({

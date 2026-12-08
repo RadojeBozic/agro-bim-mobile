@@ -27,6 +27,7 @@ import { Attribution, ContentRow, Field } from "../components/content";
 import { ApiError } from "../core/errors";
 import { dateLabel, label } from "../content";
 import { t } from "../i18n";
+import { CenotekaCatalog } from "./cenoteka-catalog";
 
 export const catalogs = {
   programmes: {
@@ -54,6 +55,13 @@ const schemaFor = (kind: Kind): z.ZodType<RecordDto, z.ZodTypeDef, unknown> =>
   catalogs[kind].schema;
 
 export function CatalogList({ kind }: { kind: Kind }) {
+  return kind === "cenoteka" ? (
+    <CenotekaCatalog />
+  ) : (
+    <BasicCatalogList kind={kind} />
+  );
+}
+function BasicCatalogList({ kind }: { kind: Kind }) {
   const catalog = catalogs[kind];
   const [offset, setOffset] = useState(0);
   const query = useQuery({
