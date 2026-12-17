@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Text, TextInput } from "react-native";
+import { Pressable, Text, TextInput } from "react-native";
 import { router } from "expo-router";
 import { supabase } from "../runtime";
+import { theme } from "../theme";
 import { config } from "../config/environment";
 import { useAuth } from "../auth/provider";
 import { Body, Button, Card, Screen, styles } from "../components/ui";
@@ -100,6 +101,29 @@ export default function AuthForm({
       <Text style={styles.title}>
         {t(mode === "reset" ? "newPassword" : mode)}
       </Text>
+      {mode === "register" && (
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t("alreadyHaveAccount")}
+          style={{ minHeight: theme.touch, justifyContent: "center" }}
+          onPress={() =>
+            router.replace(
+              returnToAd
+                ? { pathname: "/auth/login", params: { flow: "submit-ad" } }
+                : "/auth/login",
+            )
+          }
+        >
+          <Text
+            style={[
+              styles.text,
+              { color: theme.color.primary, textDecorationLine: "underline" },
+            ]}
+          >
+            {t("alreadyHaveAccount")}
+          </Text>
+        </Pressable>
+      )}
       <Card>
         {mode === "register" && (
           <>
@@ -169,17 +193,6 @@ export default function AuthForm({
           />
         )}
       </Card>
-      {returnToAd && mode === "register" && message === "verificationSent" && (
-        <Button
-          label="Prijavite se i nastavite predaju"
-          onPress={() =>
-            router.replace({
-              pathname: "/auth/login",
-              params: { flow: "submit-ad" },
-            })
-          }
-        />
-      )}
       {mode === "login" && (
         <>
           <Button

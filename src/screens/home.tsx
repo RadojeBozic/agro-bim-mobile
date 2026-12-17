@@ -148,10 +148,26 @@ export default function Home() {
       ) : auth.status === "guest" ? (
         <Card>
           <Body>{t("registerHome")}</Body>
-          <Button
-            label={t("freeRegistration")}
-            onPress={() => router.push("/auth/register")}
-          />
+          <View
+            style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              gap: theme.space.sm,
+            }}
+          >
+            <View style={{ flexGrow: 1 }}>
+              <Button
+                label={t("freeRegistration")}
+                onPress={() => router.push("/auth/register")}
+              />
+            </View>
+            <View style={{ flexGrow: 1 }}>
+              <Button
+                label={t("login")}
+                onPress={() => router.push("/auth/login")}
+              />
+            </View>
+          </View>
         </Card>
       ) : null}
       <View style={{ gap: theme.space.sm }}>

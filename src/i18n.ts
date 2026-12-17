@@ -55,6 +55,7 @@ const sr = {
   guestCta:
     "Prijavite se ili napravite besplatan nalog da biste dobijali informacije prilagođene vašem gazdinstvu.",
   login: "Prijava",
+  alreadyHaveAccount: "Već imate nalog? Prijavite se",
   register: "Registracija",
   forgot: "Zaboravljena lozinka",
   email: "Email adresa",
@@ -187,6 +188,7 @@ const en: Record<TranslationKey, string> = {
   guestCta:
     "Sign in or create a free account to receive information tailored to your farm.",
   login: "Sign in",
+  alreadyHaveAccount: "Already have an account? Sign in",
   register: "Register",
   forgot: "Forgot password",
   email: "Email address",
